@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "rtf-cosmetics",
+  "version": "${version}",
+  "name": "RTF Cosmetics",
+  "description": "RTFLauncher kozmetiklerini (pelerin, kanat, aura) oyunda gösterir.",
+  "authors": [
+    "RTFMC"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.rtfmc.cosmetics.RtfCosmetics"
+    ]
+  },
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "${mc}",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "rtf-cosmetics.mixins.json"
+  ]
+}

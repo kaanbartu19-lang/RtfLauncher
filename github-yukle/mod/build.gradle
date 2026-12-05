@@ -1,0 +1,21 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'java'
+}
+version = '1.0.0'
+group = 'com.rtfmc'
+base { archivesName = 'rtf-cosmetics' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+}
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+tasks.withType(JavaCompile).configureEach { it.options.encoding = 'UTF-8'; it.options.release = 21 }
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mc', project.minecraft_version
+    filesMatching('fabric.mod.json') { expand 'version': project.version, 'mc': project.minecraft_version }
+}

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.modrinth.com http://127.0.0.1:* http://localhost:* https: ws: wss:; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'">
+<title>RTFLauncher</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/montserrat/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/pixelify-sans/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/pixelify-sans/500.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="splash" id="splash"><img src="assets/logo.png" alt=""><div class="splash-bar"><i></i></div></div>
+<div class="app">
+
+  <!-- SOL MENÜ -->
+  <nav class="side" aria-label="Ana menü">
+    <div class="logo"><img src="assets/logo.png" alt="RTFMC"></div>
+    <div class="nav">
+      <button class="nav-item active" data-nav="home">
+        <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Ana Sayfa</button>
+      <button class="nav-item" data-nav="library">
+        <svg viewBox="0 0 24 24"><path d="M4 3h4v18H4zm6 0h4v18h-4zm5.6 1.2l3.9-1 4.4 17.4-3.9 1z"/></svg>Kütüphane</button>
+      <button class="nav-item" data-nav="mods">
+        <svg viewBox="0 0 24 24"><path d="M10 2h4v3a2 2 0 1 0 3 0V5h3v5h-1a2 2 0 1 0 0 4h1v6h-6v-1a2 2 0 1 0-4 0v1H4v-6h1a2 2 0 1 0 0-4H4V5h6z"/></svg>Modlar</button>
+      <button class="nav-item" data-nav="servers">
+        <svg viewBox="0 0 24 24"><path d="M3 4h18v6H3zm0 10h18v6H3zM6 6.5h2v1H6zm0 10h2v1H6z"/></svg>Sunucular</button>
+      <button class="nav-item" data-nav="cosmetics">
+        <svg viewBox="0 0 24 24"><path d="M8 2l4 2 4-2 6 4-3 4-2-1v13H7V9L5 10 2 6z"/></svg>Kozmetik</button>
+      <button class="nav-item" data-nav="rewards">
+        <svg viewBox="0 0 24 24"><path d="M4 10h16v11H4zm-1-4h18v4H3zm9 0v15M12 6s-1-4-4-4-3 4 0 4zm0 0s1-4 4-4 3 4 0 4z"/></svg>Ödüller<b class="badge hidden" id="rewardBadge">!</b></button>
+      <button class="nav-item" data-nav="friends">
+        <svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-3.9 3.1-7 7-7s7 3.1 7 7v1H2zm15.5-9a3.5 3.5 0 1 0-1.6-6.6 6 6 0 0 1 0 6.2c.5.3 1 .4 1.6.4zM18 13.2c2.4.8 4 3 4 5.8v2h-4v-1c0-2.6-1-5-2.7-6.6.9-.2 1.8-.2 2.7-.2z"/></svg>Arkadaşlar<b class="badge hidden" id="friendBadge"></b></button>
+      <button class="nav-item" data-nav="chat">
+        <svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"/></svg>Sohbet<b class="badge hidden" id="chatBadge"></b></button>
+      <button class="nav-item hidden" data-nav="admin">
+        <svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1 13l6-6-1.4-1.4L11 12.2 8.4 9.6 7 11z"/></svg>Admin Paneli</button>
+      <button class="nav-item" data-nav="settings">
+        <svg viewBox="0 0 24 24"><path d="M10.5 2h3l.5 2.6 1.8.8 2.2-1.5 2.1 2.1-1.5 2.2.8 1.8 2.6.5v3l-2.6.5-.8 1.8 1.5 2.2-2.1 2.1-2.2-1.5-1.8.8-.5 2.6h-3l-.5-2.6-1.8-.8-2.2 1.5-2.1-2.1 1.5-2.2-.8-1.8L2 13.5v-3l2.6-.5.8-1.8-1.5-2.2 2.1-2.1 2.2 1.5 1.8-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>Ayarlar</button>
+    </div>
+    <div class="grow"></div>
+    <button class="rc-chip hidden" id="rcChip" title="RC bakiyen">
+      <span class="rc-coin">RC</span><b id="rcBalance">0</b><span class="rc-plus">Mağaza</span>
+    </button>
+    <div class="user-wrap">
+      <button class="user" id="userBtn">
+        <span class="avatar"><svg viewBox="0 0 38 38"><circle cx="19" cy="15" r="7"/><path d="M5 36c2-8 8-11 14-11s12 3 14 11z"/></svg></span>
+        <span class="user-text">
+          <span class="user-name" id="userName">Giriş yap</span>
+          <span class="user-state" id="userState"><i></i>Çevrimdışı</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="menu hidden" id="userMenu">
+        <button id="msLogin">Microsoft ile giriş yap</button>
+        <div class="offline-row">
+          <input id="offName" placeholder="Çevrimdışı isim" maxlength="16">
+          <button id="offLogin">Giriş</button>
+        </div>
+        <button id="logout" class="danger">Çıkış yap</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ANA ALAN -->
+  <main class="main">
+    <video class="home-video" id="homeVideo" src="assets/home.mp4" poster="assets/home-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="home-shade" aria-hidden="true"></div>
+    <div class="drag"></div>
+    <button class="bell" id="bellBtn" aria-label="Bildirimler" title="Bildirimler"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><b class="bell-dot hidden" id="bellDot"></b></button>
+    <div class="notif-panel hidden" id="notifPanel" role="dialog" aria-label="Bildirimler">
+      <div class="np-head"><b>Bildirimler</b><button id="npReadAll">Tümünü okundu say</button><button id="npClear">Temizle</button></div>
+      <div class="np-list" id="npList"></div>
+    </div>
+    <div class="winctl">
+          <button data-win="min" aria-label="Küçült"><svg viewBox="0 0 18 18"><path d="M2 9h14"/></svg></button>
+          <button data-win="max" aria-label="Büyüt"><svg viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="13" height="13"/></svg></button>
+          <button data-win="close" aria-label="Kapat"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+        </div>
+
+    <div class="page" id="page-home">
+
+    <div class="top">
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="search" placeholder="Mod, sunucu veya sürüm ara..." aria-label="Ara">
+      </label>
+      <div class="top-right">
+        <div class="pcard hidden" id="pcard">
+          <div class="pc-head" id="pcHead"></div>
+          <div class="pc-info">
+            <div class="pc-name"><b id="pcName"></b><span class="pc-lvl" id="pcLvl"></span></div>
+            <div class="pc-xp"><i id="pcXp"></i></div>
+            <div class="pc-stats"><span id="pcRc"></span><span id="pcPlay"></span><span id="pcCos"></span></div>
+          </div>
+        </div>
+
+        <button class="update" id="update">
+          <svg viewBox="0 0 24 24" class="fill"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+          <span><b>Yeni güncelleme mevcut!</b><small id="updateVer"></small></span>
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="announce hidden" id="announce"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l6 5V5L6 10zM15 8.5v7a4 4 0 0 0 0-7z"/></svg><span id="announceText"></span><button id="announceClose" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <section class="hero">
+      <h1 id="title">RTFLauncher</h1>
+      <p class="slogan"><span id="slogan"></span> <span class="caret">|</span></p>
+      <div class="play-row">
+        <button class="play" id="play">
+          <span class="fillbar" id="fillbar"></span>
+          <svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>
+          <span id="playLabel">Oyunu Başlat</span>
+        </button>
+        <button class="play-more" id="playMore" aria-label="Başlatma seçenekleri"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="menu hidden" id="moreMenu">
+          <button data-act="profile">Profili aç</button>
+          <button data-act="folder">Profil klasörünü aç</button>
+          <button data-act="new">Yeni profil oluştur</button>
+          <button data-act="settings">Ayarlar</button>
+        </div>
+      </div>
+      <div class="ver-wrap">
+        <button class="ver" id="verBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z" fill="#d9d9dc"/><path d="M3 7l9 5v10l-9-5z" fill="#a9a9ae"/><path d="M21 7l-9 5v10l9-5z" fill="#7d7d83"/></svg>
+          <span id="verLabel">Profil yükleniyor…</span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="menu ver-menu hidden" id="verMenu"></div>
+      </div>
+    </section>
+
+    <div class="grow"></div>
+
+    <div class="panels">
+      <section class="panel news">
+        <div class="panel-head">
+          <h2><svg viewBox="0 0 24 24" class="fill"><path d="M3 10v4h3l6 5V5L6 10zM15 8.5v7a4 4 0 0 0 0-7zM18 5v2.2a7 7 0 0 1 0 9.6V19a9 9 0 0 0 0-14z"/></svg>Haberler</h2>
+          <a href="#" id="allNews">Tümünü Gör <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="news-body">
+          <div class="news-img"><img id="newsImg" alt=""><div class="dots" id="dots"></div></div>
+          <div class="news-text">
+            <h3 id="newsTitle"></h3>
+            <p id="newsText"></p>
+            <span class="date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="newsDate"></span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel recent">
+        <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Son Oynananlar</h2>
+        <div id="recent"></div>
+      </section>
+    </div>
+
+    </div>
+
+    <!-- ============ MODLAR (Modrinth tarzı) ============ -->
+    <div class="page mr hidden" id="page-mods">
+      <div class="mr-wrap">
+        <aside class="mr-filters">
+          <div class="mr-card mr-inst">
+            <span class="mr-label">Kurulacağı sürüm</span>
+            <b id="mrInstance">—</b>
+            <p class="mr-warn hidden" id="mrWarn">Mod yüklemek için Fabric sürümü seçmelisin.</p>
+            <button class="mr-btn ghost hidden" id="mrSwitch">Fabric'e geç</button>
+          </div>
+          <div class="mr-card">
+            <div class="mr-fhead"><h3>Kategoriler</h3><button id="mrClear">Temizle</button></div>
+            <div id="mrCats" class="mr-checks"></div>
+            <h3>Ortam</h3>
+            <div class="mr-checks">
+              <label class="mr-check"><input type="checkbox" data-env="client"><span class="box"></span>İstemci</label>
+              <label class="mr-check"><input type="checkbox" data-env="server"><span class="box"></span>Sunucu</label>
+            </div>
+            <h3>Diğer</h3>
+            <div class="mr-checks">
+              <label class="mr-check"><input type="checkbox" id="mrOpen"><span class="box"></span>Açık kaynak</label>
+            </div>
+          </div>
+        </aside>
+        <section class="mr-main">
+          <div class="mr-types" id="mrTypes" role="tablist" aria-label="İçerik türü">
+            <button class="on" data-mrtype="mod">Modlar</button>
+            <button data-mrtype="resourcepack">Kaynak paketleri</button>
+            <button data-mrtype="shader">Shaderlar</button>
+            <button data-mrtype="modpack">Mod paketleri</button>
+          </div>
+          <div class="mr-tabs">
+            <button class="on" data-mrtab="browse">Keşfet</button>
+            <button data-mrtab="installed"><span id="mrInstLabel">Yüklü modlar</span> <span class="pill" id="mrInstCount">0</span></button>
+          </div>
+          <div class="mr-bar" id="mrBar">
+            <label class="mr-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input id="mrQuery" placeholder="Mod ara..." aria-label="Mod ara">
+            </label>
+            <label class="mr-select"><span>Sırala:</span>
+              <select id="mrSort">
+                <option value="relevance">İlgililik</option>
+                <option value="downloads">İndirme</option>
+                <option value="follows">Takipçi</option>
+                <option value="newest">En yeni</option>
+                <option value="updated">Son güncellenen</option>
+              </select>
+            </label>
+            <label class="mr-select"><span>Göster:</span>
+              <select id="mrLimit"><option>10</option><option selected>20</option><option>50</option></select>
+            </label>
+          </div>
+          <div class="mr-pager" id="mrPagerTop"></div>
+          <div id="mrResults" class="mr-results"></div>
+          <div class="mr-pager" id="mrPager"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ KÜTÜPHANE (profiller) ============ -->
+    <div class="page lib hidden" id="page-library">
+      <div class="lib-head">
+        <h1>Kütüphane</h1>
+        <label class="mr-search lib-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="libQuery" placeholder="Profil ara..." aria-label="Profil ara"></label>
+        <label class="mr-select"><span>Sırala:</span><select id="libSort"><option value="played">Son oynanan</option><option value="name">Ad</option><option value="created">Oluşturulma</option></select></label>
+        <button class="mr-btn ghost" id="libImport"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>İçe aktar</button>
+        <button class="mr-btn ghost" id="libShots"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Ekran görüntüleri</button>
+        <button class="mr-btn" id="libNew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni profil</button>
+      </div>
+      <div class="lib-grid" id="libGrid"></div>
+    </div>
+
+    <!-- ============ PROFİL ============ -->
+    <div class="page prof hidden" id="page-profile">
+      <button class="back" id="profBack"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Kütüphane</button>
+      <div class="prof-card">
+        <button class="prof-icon" id="profIcon" title="Resmi değiştir"></button>
+        <div class="prof-info">
+          <h1 id="profName"></h1>
+          <div class="prof-meta" id="profMeta"></div>
+        </div>
+        <div class="prof-actions">
+          <button class="mr-btn big" id="profPlay"><svg viewBox="0 0 24 24" class="fill"><path d="M7 4l13 8-13 8z"/></svg>Oyna</button>
+          <button class="icon-btn lg" id="profFolder" title="Klasörü aç" aria-label="Klasörü aç"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg></button>
+        </div>
+      </div>
+      <div class="mr-tabs" id="profTabs">
+        <button class="on" data-ptab="content">İçerik</button>
+        <button data-ptab="worlds">Dünyalar</button>
+        <button data-ptab="tools">Araçlar</button>
+        <button data-ptab="options">Profil ayarları</button>
+      </div>
+      <div id="profBody" class="prof-body"></div>
+    </div>
+
+    <!-- ============ SUNUCULAR ============ -->
+    <div class="page soc hidden" id="page-servers">
+      <div class="soc-head"><h1>Sunucular</h1><span class="conn" id="srvInfo"></span>
+        <div class="grow"></div><button class="mr-btn ghost" id="srvAdd">Sunucu ekle</button><button class="mr-btn ghost" id="srvRefresh">Yenile</button></div>
+      <div id="srvList" class="srv-list"></div>
+    </div>
+
+    <!-- ============ ÖDÜLLER ============ -->
+    <div class="page soc hidden" id="page-rewards">
+      <div class="soc-head"><h1>Ödüller</h1><span class="conn" id="rwConn"></span></div>
+      <div id="rwBody" class="rw-body"></div>
+    </div>
+
+    <!-- ============ KOZMETİK (Essential gardırobu tarzı) ============ -->
+    <div class="page ew hidden" id="page-cosmetics">
+      <div class="ew-drag"></div>
+      <button class="ew-exit" id="ewExit" title="Launcher'a dön" aria-label="Launcher'a dön"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="soc-head ew-title"><h1>Kozmetik</h1></div>
+      <div class="ew-wrap">
+        <aside class="ew-panel ew-side">
+          <div class="ew-head"><button class="ew-ib" id="ewBack" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>Gardırop</span></div>
+          <nav class="ew-nav" id="ewNav" aria-label="Gardırop menüsü"></nav>
+        </aside>
+        <section class="ew-panel ew-mid">
+          <div class="ew-head">
+            <span id="ewTitle">Kozmetikler</span>
+            <div class="ew-tools">
+              <div class="ew-search hidden" id="ewSearchBox"><input id="ewSearch" placeholder="Ara..." aria-label="Kozmetik ara"></div>
+              <button class="ew-ib" id="ewSortBtn" title="Sırala" aria-label="Sırala"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button>
+              <button class="ew-ib" id="ewSearchBtn" title="Ara" aria-label="Ara"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
+              <button class="ew-bal" id="ewBal" title="RC bakiyen · arkadaşa gönder"><b id="cosBalance">0</b><span class="rc-coin sm">RC</span></button>
+            </div>
+          </div>
+          <div class="ew-menu hidden" id="ewSortMenu"></div>
+          <div class="ew-body" id="cosBody"></div>
+        </section>
+        <section class="ew-panel ew-right">
+          <div class="ew-head">
+            <button class="ew-ib" id="ewWalk" title="Yürüt" aria-label="Yürüme animasyonu"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M9 21l2-6 3 3v3M7 12l3-4 4 1 3 3M10 8l-1 5"/></svg></button>
+            <div class="ew-outfit"><button class="ew-ib" id="ewPrev" aria-label="Sola çevir"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="ewName">Gardırop</span><button class="ew-ib" id="ewNext" aria-label="Sağa çevir"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+            <button class="ew-ib blue" id="cosSend" title="Arkadaşa RC gönder" aria-label="Arkadaşa RC gönder"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+          <div class="ew-stage" id="ewStage"></div>
+          <div class="ew-info" id="ewInfo"></div>
+          <div class="ew-ctrl">
+            <button class="ew-ib" id="ewRotL" aria-label="Sola döndür"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+            <button class="ew-ib" id="ewFace" aria-label="Önden / arkadan"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M8 10h8v6h-2v5h-4v-5H8z"/></svg></button>
+            <button class="ew-ib" id="ewRotR" aria-label="Sağa döndür"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+          </div>
+        </section>
+      </div>
+      <div class="ew-ctx hidden" id="ewCtx"></div>
+    </div>
+
+    <!-- ============ AYARLAR ============ -->
+    <div class="page set hidden" id="page-settings">
+      <h1>Ayarlar</h1>
+      <div id="setBody" class="set-body"></div>
+    </div>
+
+    <!-- ============ ADMİN ============ -->
+    <div class="page adm hidden" id="page-admin">
+      <div class="lib-head"><h1>Admin Paneli</h1><span class="conn" id="admConn"></span></div>
+      <div class="mr-tabs" id="admTabs">
+        <button class="on" data-atab="users">Kullanıcılar</button>
+        <button data-atab="announce">Duyuru</button>
+        <button data-atab="news">Haberler</button>
+        <button data-atab="shop">Kozmetikler</button>
+        <button data-atab="chat">Sohbet</button>
+      </div>
+      <div id="admBody" class="adm-body"></div>
+    </div>
+
+
+    <!-- ============ ARKADAŞLAR ============ -->
+    <div class="page soc hidden" id="page-friends">
+      <div class="soc-head">
+        <h1>Arkadaşlar</h1>
+        <span class="conn" id="connFriends"></span>
+      </div>
+      <form class="add-friend" id="addFriendForm">
+        <svg viewBox="0 0 24 24"><path d="M15 19a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M16 11h6"/></svg>
+        <input id="addFriendName" placeholder="Minecraft kullanıcı adı ile arkadaş ekle" maxlength="16" aria-label="Kullanıcı adı">
+        <button>İstek gönder</button>
+      </form>
+      <div class="soc-grid">
+        <section class="soc-card"><h2>Arkadaşların <span class="pill" id="friendCount">0</span></h2><div id="friendList" class="soc-list"></div></section>
+        <div class="soc-col">
+          <section class="soc-card"><h2>Gelen istekler <span class="pill" id="inCount">0</span></h2><div id="incoming" class="soc-list"></div></section>
+          <section class="soc-card"><h2>Gönderilen istekler</h2><div id="outgoing" class="soc-list"></div></section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SOHBET ============ -->
+    <div class="page chat hidden" id="page-chat">
+      <aside class="chat-side">
+        <div class="chat-side-head"><h2>Sohbet</h2><span class="conn" id="connChat"></span></div>
+        <div id="channels" class="channels"></div>
+      </aside>
+      <section class="chat-main">
+        <header class="chat-head"><span class="ch-ico" id="chatIco">#</span><b id="chatTitle">genel</b><span id="chatSub"></span><span class="grow"></span><button class="ci-btn hidden" id="chatCall" aria-label="Sesli ara"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></button></header>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="reply-bar hidden" id="replyBar"><span id="replyText"></span><button type="button" id="replyCancel" aria-label="Yanıtı iptal et"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="emoji-pop hidden" id="emojiPop"></div>
+        <form class="chat-input" id="chatForm">
+          <button type="button" class="ci-btn" id="chatAttach" aria-label="Resim gönder" title="Resim gönder"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></button>
+          <button type="button" class="ci-btn" id="chatCos" aria-label="Kozmetik paylaş" title="Kozmetik paylaş"><svg viewBox="0 0 24 24"><path d="M8 2l4 2 4-2 6 4-3 4-2-1v13H7V9L5 10 2 6z"/></svg></button>
+          <input id="chatText" maxlength="500" placeholder="Mesaj yaz..." autocomplete="off" aria-label="Mesaj">
+          <button type="button" class="ci-btn" id="chatEmoji" aria-label="Emoji" title="Emoji">😊</button>
+          <button aria-label="Gönder"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+          <input type="file" id="chatFile" accept="image/png,image/jpeg,image/webp" hidden>
+        </form>
+      </section>
+    </div>
+
+
+    <footer class="status">
+      <div class="st-left">
+        <svg viewBox="0 0 32 22"><path d="M1 12h7l3-8 5 15 4-11 2 4h9"/></svg>
+        <i id="stDot"></i><span id="stText">Hazır</span>
+        <span class="progress hidden" id="progWrap"><span id="prog"></span></span>
+      </div>
+      <div class="st-right">
+        <button data-link="discord" aria-label="Discord"><svg viewBox="0 0 24 24" class="fill"><path d="M5 5.5C6.8 4.6 8.4 4.2 9.6 4l.5 1h3.8l.5-1c1.2.2 2.8.6 4.6 1.5 1.8 3 2.6 6.5 2.4 10.4-1.8 1.4-3.6 2.2-5.3 2.6l-1-1.6c.9-.3 1.7-.7 2.4-1.2-.2-.1-.4-.3-.6-.4-3.1 1.4-6.5 1.4-9.6 0l-.6.4c.7.5 1.5.9 2.4 1.2l-1 1.6c-1.7-.4-3.5-1.2-5.3-2.6-.2-3.9.6-7.4 2.4-10.4zM9 13.2c.9 0 1.6-.8 1.6-1.8S9.9 9.6 9 9.6s-1.6.8-1.6 1.8.7 1.8 1.6 1.8zm6 0c.9 0 1.6-.8 1.6-1.8s-.7-1.8-1.6-1.8-1.6.8-1.6 1.8.7 1.8 1.6 1.8z"/></svg></button>
+        <button data-link="youtube" aria-label="YouTube"><svg viewBox="0 0 24 24" class="fill"><path d="M2.5 7.6C2.5 5.6 4 5 12 5s9.5.6 9.5 2.6v8.8c0 2-1.5 2.6-9.5 2.6s-9.5-.6-9.5-2.6zM10 9v6l5-3z" fill-rule="evenodd"/></svg></button>
+        <button data-link="website" aria-label="Web sitesi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></button>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- GENEL PENCERE -->
+<div class="modal hidden" id="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<div class="toast hidden" id="toast"></div>
+<script src="vendor/skinview3d.bundle.js"></script>
+<script src="renderer.js"></script>
+<script src="preview.js"></script>
+<script src="mods.js"></script>
+<script src="social.js"></script>
+<script src="voice.js"></script>
+<script src="library.js"></script>
+<script src="cosmetics.js"></script>
+<script src="settings.js"></script>
+<script src="home.js"></script>
+<script src="hub.js"></script>
+<script src="servers.js"></script>
+<script src="onboarding.js"></script>
+<script src="tools.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

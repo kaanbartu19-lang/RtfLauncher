@@ -1,0 +1,1 @@
+Bu klasöre derleme sırasında oyun içi mod konur.

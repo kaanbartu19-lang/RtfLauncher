@@ -1,0 +1,3 @@
+Monocraft — Copyright (c) Idrees Hassan (https://github.com/IdreesInc/Monocraft)
+SIL Open Font License, Version 1.1 — https://openfontlicense.org
+Bu kopyaya Türkçe "ı" (U+0131) karakteri eklenmiştir.
